@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>משנה עם פירושי התלמודים</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      background-color: #f8f9fa;
+      color: #1f2937;
+      margin: 0;
+      padding: 2.5rem 1rem;
+      display: flex;
+      justify-content: center;
+      line-height: 1.6;
+    }
+    .container {
+      background: #ffffff;
+      width: 100%;
+      max-width: 560px;
+      padding: 2.25rem 2rem;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.65rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .subtitle {
+      margin: 0 0 1.75rem;
+      color: #6b7280;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+    .download-box {
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 1.25rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .download-box p {
+      margin: 0 0 0.85rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .download-btn {
+      display: inline-block;
+      padding: 0.7rem 1.5rem;
+      background-color: #111827;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .download-btn:hover { background-color: #374151; }
+    .download-note {
+      display: block;
+      margin-top: 0.6rem;
+      font-size: 0.82rem;
+      color: #6b7280;
+    }
+    h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .form-desc {
+      margin: 0 0 1.25rem;
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      margin-bottom: 1.1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font: inherit;
+      background: #ffffff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #111827;
+    }
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+    button[type="submit"] {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #111827;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button[type="submit"]:hover { background-color: #374151; }
+    button[type="submit"]:disabled { opacity: 0.6; cursor: not-allowed; }
+    .hidden { display: none; }
+    .status {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .status.success { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .status.error { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>משנה עם פירושי התלמודים</h1>
+    <p class="subtitle">הורדת קבצי האפליקציה למחשב ושליחת הערות ומשוב</p>
+
+    <section class="download-box">
+      <p>להורדת תיקיית הקבצים למחשב:</p>
+      <a class="download-btn" href="https://github.com/Parpar-Perach/Mishnah.Talmudim/releases/latest/download/app.zip">
+        הורדת הקבצים (ZIP)
+      </a>
+      <span class="download-note">לאחר ההורדה יש לחלץ את קובץ ה-ZIP במחשב</span>
+    </section>
+
+    <section>
+      <h2>שליחת הערות ומשוב</h2>
+      <p class="form-desc">נשמח לקבל הערות על התוכן, דיווחים על תקלות או הצעות לשיפור.</p>
+
+      <form id="feedbackForm">
+        <input type="hidden" name="access_key" value="9a39a461-565f-4333-b5b2-a7e1f5d132c7">
+        <input type="hidden" name="subject" value="הערה חדשה - משנה עם פירושי התלמודים">
+        <input type="checkbox" name="botcheck" class="hidden">
+
+        <label for="name">שם (אופציונלי)</label>
+        <input type="text" id="name" name="name" placeholder="השם שלך">
+
+        <label for="email">מייל למענה (אופציונלי)</label>
+        <input type="email" id="email" name="email" placeholder="name@example.com" dir="ltr">
+
+        <label for="category">סוג ההערה</label>
+        <select id="category" name="category">
+          <option value="הערה על התוכן">הערה על התוכן</option>
+          <option value="דיווח על תקלה באפליקציה">דיווח על תקלה באפליקציה</option>

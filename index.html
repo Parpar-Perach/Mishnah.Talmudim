@@ -19,7 +19,7 @@
     .container {
       background: #ffffff;
       width: 100%;
-      max-width: 560px;
+      max-width: 600px;
       padding: 2.25rem 2rem;
       border-radius: 10px;
       border: 1px solid #e5e7eb;
@@ -31,48 +31,65 @@
       text-align: center;
     }
     .subtitle {
-      margin: 0 0 1.75rem;
+      margin: 0 0 2rem;
       color: #6b7280;
       font-size: 0.95rem;
       text-align: center;
     }
-    .download-box {
-      background: #f3f4f6;
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .downloads-section {
+      margin-bottom: 2.25rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .download-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .download-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: #f9fafb;
       border: 1px solid #e5e7eb;
       border-radius: 8px;
-      padding: 1.25rem;
-      text-align: center;
-      margin-bottom: 2rem;
+      padding: 1rem 1.15rem;
     }
-    .download-box p {
-      margin: 0 0 0.85rem;
-      font-weight: 500;
-      font-size: 0.95rem;
+    .download-info h3 {
+      margin: 0 0 0.2rem;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .download-info p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #6b7280;
     }
     .download-btn {
+      flex-shrink: 0;
       display: inline-block;
-      padding: 0.7rem 1.5rem;
+      padding: 0.6rem 1.15rem;
       background-color: #111827;
       color: #ffffff;
       text-decoration: none;
       border-radius: 6px;
       font-weight: 500;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
+      text-align: center;
     }
     .download-btn:hover { background-color: #374151; }
-    .download-note {
-      display: block;
-      margin-top: 0.6rem;
-      font-size: 0.82rem;
-      color: #6b7280;
-    }
-    h2 {
-      margin: 0 0 0.35rem;
-      font-size: 1.15rem;
-      font-weight: 600;
+    @media (max-width: 500px) {
+      .download-item { flex-direction: column; align-items: stretch; }
+      .download-btn { width: 100%; }
     }
     .form-desc {
-      margin: 0 0 1.25rem;
+      margin: -0.35rem 0 1.25rem;
       font-size: 0.9rem;
       color: #6b7280;
     }
@@ -127,17 +144,40 @@
 <body>
   <main class="container">
     <h1>משנה עם פירושי התלמודים</h1>
-    <p class="subtitle">הורדת קבצי האפליקציה למחשב ושליחת הערות ומשוב</p>
+    <p class="subtitle">הורדת קבצים ושליחת הערות ומשוב</p>
 
-    <section class="download-box">
-      <p>להורדת תיקיית הקבצים למחשב:</p>
-      <a class="download-btn" href="https://github.com/Parpar-Perach/Mishnah.Talmudim/releases/latest/download/App.1.0.zip">
-        הורדת הקבצים (ZIP)
-      </a>
-      <span class="download-note">לאחר ההורדה יש לחלץ את קובץ ה-ZIP במחשב</span>
+    <section id="downloadsSection" class="downloads-section">
+      <h2>הורדות</h2>
+      <div class="download-list">
+
+        <!-- קובץ 1: אפליקציית המחשב -->
+        <div class="download-item">
+          <div class="download-info">
+            <h3>אפליקציה למחשב (ZIP)</h3>
+            <p>תיקיית הקבצים המלאה. לאחר ההורדה יש לחלץ את קובץ ה-ZIP במחשב.</p>
+          </div>
+          <a class="download-btn" href="https://github.com/Parpar-Perach/Mishnah.Talmudim/releases/latest/download/App.1.0.zip">
+            הורדה
+          </a>
+        </div>
+
+        <!-- קובץ 2: PDF -->
+        <div class="download-item">
+          <div class="download-info">
+            <h3>קובץ לקריאה והדפסה (PDF)</h3>
+            <p>גרסת PDF מלאה של הספר.</p>
+          </div>
+          <a class="download-btn" href="https://github.com/Parpar-Perach/Mishnah.Talmudim/releases/latest/download/Mishnah.pdf">
+            הורדה
+          </a>
+        </div>
+
+        <!-- להוספת קובץ נוסף בעתיד: העתק והדבק כאן את אחד מבלוקי download-item ושנה את שם הקובץ בסוף הקישור -->
+
+      </div>
     </section>
 
-    <section>
+    <section id="feedbackSection">
       <h2>שליחת הערות ומשוב</h2>
       <p class="form-desc">נשמח לקבל הערות על התוכן, דיווחים על תקלות או הצעות לשיפור.</p>
 
@@ -156,3 +196,66 @@
         <select id="category" name="category">
           <option value="הערה על התוכן">הערה על התוכן</option>
           <option value="דיווח על תקלה באפליקציה">דיווח על תקלה באפליקציה</option>
+          <option value="הצעה לשיפור">הצעה לשיפור</option>
+          <option value="אחר">אחר</option>
+        </select>
+
+        <label for="location">מיקום (מסכת / פרק / משנה - אופציונלי)</label>
+        <input type="text" id="location" name="location" placeholder="לדוגמה: ברכות פרק א משנה ב">
+
+        <label for="message">פירוט ההערה *</label>
+        <textarea id="message" name="message" required placeholder="כתוב כאן את ההערה שלך..."></textarea>
+
+        <button type="submit" id="submitBtn">שליחת הערה</button>
+        <div id="status" class="status"></div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    // מילוי אוטומטי אם הדף נפתח מתוך האפליקציה עם פרמטרים בכתובת
+    const params = new URLSearchParams(window.location.search);
+    const locParam = params.get('location');
+    if (locParam) {
+      document.getElementById('location').value = locParam;
+    }
+    if (params.get('mode') === 'feedback') {
+      document.getElementById('downloadsSection').style.display = 'none';
+    }
+
+    const form = document.getElementById('feedbackForm');
+    const statusBox = document.getElementById('status');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'שולח...';
+      statusBox.className = 'status';
+
+      try {
+        const formData = new FormData(form);
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error();
+        }
+
+        statusBox.textContent = 'תודה רבה! ההערה נשלחה בהצלחה.';
+        statusBox.className = 'status success';
+        form.reset();
+      } catch {
+        statusBox.textContent = 'אירעה שגיאה בשליחה. אנא נסה שוב בעוד רגע.';
+        statusBox.className = 'status error';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'שליחת הערה';
+      }
+    });
+  </script>
+</body>
+</html>
